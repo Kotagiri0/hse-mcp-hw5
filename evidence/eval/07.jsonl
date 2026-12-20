@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"01a294b1-254a-77b3-8598-155f0d8ec6e9"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Проверю доступные данные клуба, чтобы найти аудиторию.","phase":"commentary"}}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"Какой точный идентификатор вашего клуба? По нему я найду аудиторию.","phase":"final_answer"}}
+{"type":"turn.completed","usage":{"input_tokens":28457,"cached_input_tokens":26102,"cache_write_input_tokens":0,"output_tokens":150,"reasoning_output_tokens":34}}

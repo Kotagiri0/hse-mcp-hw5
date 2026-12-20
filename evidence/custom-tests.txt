@@ -1,0 +1,9 @@
+test_duplicate_day_rejected (test_planner.PlannerTests.test_duplicate_day_rejected) ... ok
+test_earlier_deadline_first (test_planner.PlannerTests.test_earlier_deadline_first) ... ok
+test_no_tasks (test_planner.PlannerTests.test_no_tasks) ... ok
+test_shortage_before_deadline (test_planner.PlannerTests.test_shortage_before_deadline) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

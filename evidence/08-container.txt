@@ -1,0 +1,56 @@
++zsh:1> docker context show
+desktop-linux
++zsh:1> docker info --format '{{.OperatingSystem}} / {{.KernelVersion}} / {{.Architecture}}'
+Docker Desktop / 7.0.14-linuxkit / aarch64
++zsh:1> docker ps --filter 'name=hw5-club-mcp'
+CONTAINER ID   IMAGE              COMMAND                  CREATED         STATUS         PORTS                      NAMES
+b49a1891047a   hw5-club-mcp:1.0   "python server.py --…"   3 seconds ago   Up 2 seconds   127.0.0.1:8000->8000/tcp   hw5-club-mcp
++zsh:1> docker exec hw5-club-mcp uname -srmo
+Linux 7.0.14-linuxkit aarch64 GNU/Linux
++zsh:1> bash work/mcp-exchange.sh lookup
++ curl -sS -i http://127.0.0.1:8000/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' --data '{"jsonrpc":"2.0","id":101,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"curl-hw5","version":"1.0"}}}'
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 18:18:09 GMT
+server: uvicorn
+content-type: application/json
+content-length: 277
+
+{"jsonrpc":"2.0","id":101,"result":{"capabilities":{"prompts":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"tools":{"listChanged":false}},"protocolVersion":"2025-11-25","serverInfo":{"name":"Клубное расписание","version":"0.1.0"}}}+ printf '\n'
+
++ curl -sS -i http://127.0.0.1:8000/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-11-25' --data '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+HTTP/1.1 202 Accepted
+date: Sun, 20 Dec 2026 18:18:09 GMT
+server: uvicorn
+content-type: application/json
+content-length: 0
+
++ printf '\n'
+
++ curl -sS -i http://127.0.0.1:8000/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-11-25' --data '{"jsonrpc":"2.0","id":102,"method":"tools/list"}'
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 18:18:09 GMT
+server: uvicorn
+content-type: application/json
+content-length: 769
+
+{"jsonrpc":"2.0","id":102,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}},{"description":"Найти аудиторию клуба по точному идентификатору","inputSchema":{"properties":{"club_id":{"title":"Club Id","type":"string"}},"required":["club_id"],"type":"object","title":"lookup_club_roomArguments"},"name":"lookup_club_room","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"lookup_club_roomOutput"}}]}}+ printf '\n'
+
++ [[ lookup == ping ]]
++ curl -sS -i http://127.0.0.1:8000/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-11-25' --data '{"jsonrpc":"2.0","id":103,"method":"tools/call","params":{"name":"lookup_club_room","arguments":{"club_id":"orbit"}}}'
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 18:18:09 GMT
+server: uvicorn
+content-type: application/json
+content-length: 137
+
+{"jsonrpc":"2.0","id":103,"result":{"content":[{"text":"Б-204","type":"text"}],"isError":false,"structuredContent":{"result":"Б-204"}}}+ printf '\n'
+
++ curl -sS -i http://127.0.0.1:8000/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-11-25' --data '{"jsonrpc":"2.0","id":104,"method":"tools/call","params":{"name":"lookup_club_room","arguments":{"club_id":"ORBIT"}}}'
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 18:18:09 GMT
+server: uvicorn
+content-type: application/json
+content-length: 177
+
+{"jsonrpc":"2.0","id":104,"result":{"content":[{"text":"Клуб не найден","type":"text"}],"isError":false,"structuredContent":{"result":"Клуб не найден"}}}+ printf '\n'
+

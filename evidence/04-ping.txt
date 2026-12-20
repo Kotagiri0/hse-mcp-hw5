@@ -1,0 +1,37 @@
++ curl -sS -i http://127.0.0.1:8000/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' --data '{"jsonrpc":"2.0","id":101,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"curl-hw5","version":"1.0"}}}'
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 18:16:41 GMT
+server: uvicorn
+content-type: application/json
+content-length: 277
+
+{"jsonrpc":"2.0","id":101,"result":{"capabilities":{"prompts":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"tools":{"listChanged":false}},"protocolVersion":"2025-11-25","serverInfo":{"name":"Клубное расписание","version":"0.1.0"}}}+ printf '\n'
+
++ curl -sS -i http://127.0.0.1:8000/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-11-25' --data '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+HTTP/1.1 202 Accepted
+date: Sun, 20 Dec 2026 18:16:41 GMT
+server: uvicorn
+content-type: application/json
+content-length: 0
+
++ printf '\n'
+
++ curl -sS -i http://127.0.0.1:8000/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-11-25' --data '{"jsonrpc":"2.0","id":102,"method":"tools/list"}'
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 18:16:41 GMT
+server: uvicorn
+content-type: application/json
+content-length: 336
+
+{"jsonrpc":"2.0","id":102,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}}]}}+ printf '\n'
+
++ [[ ping == ping ]]
++ curl -sS -i http://127.0.0.1:8000/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-11-25' --data '{"jsonrpc":"2.0","id":103,"method":"tools/call","params":{"name":"ping","arguments":{}}}'
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 18:16:41 GMT
+server: uvicorn
+content-type: application/json
+content-length: 133
+
+{"jsonrpc":"2.0","id":103,"result":{"content":[{"text":"pong","type":"text"}],"isError":false,"structuredContent":{"result":"pong"}}}+ printf '\n'
+
