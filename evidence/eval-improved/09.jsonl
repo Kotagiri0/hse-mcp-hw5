@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a294b6-ea7f-70a1-9682-49a51ba9cf21"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Клуб rook — в среду в 17:00, аудитория А-112.","phase":"final_answer"}}
+{"type":"turn.completed","usage":{"input_tokens":9339,"cached_input_tokens":9216,"cache_write_input_tokens":0,"output_tokens":38,"reasoning_output_tokens":10}}

@@ -1,0 +1,13 @@
+{
+  "main": {
+    "url": "http://127.0.0.1:8000/mcp",
+    "canaries": [
+      {"name": "existing_club", "tool": "lookup_club_room", "arguments": {"club_id": "orbit"}, "expected_text": "Б-204"},
+      {"name": "case_sensitive", "tool": "lookup_club_room", "arguments": {"club_id": "ORBIT"}, "expected_text": "Клуб не найден"}
+    ]
+  },
+  "mirror": {"url": "http://127.0.0.1:18080/mcp"},
+  "nano": {"url": "http://127.0.0.1:18081/mcp"},
+  "offline": {"url": "http://127.0.0.1:18082/mcp"},
+  "stale_data": {"url": "http://127.0.0.1:18083/mcp"}
+}

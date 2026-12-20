@@ -1,0 +1,49 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 272B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.14-slim
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 1.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 108B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.18kB done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76
+#6 resolve docker.io/library/python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76 0.0s done
+#6 DONE 0.0s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [3/5] COPY requirements.txt .
+#8 CACHED
+
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [5/5] COPY server.py tools.py schedule.json ./
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers 0.0s done
+#11 exporting manifest sha256:2228cdf12ac0b03f76ebec478024927c58d578bd619938684f66a175e4d4ee3f done
+#11 exporting config sha256:cfd56f4998529c158e3cdd13727fa231fb97501190a65591660ff569135bbc8a done
+#11 exporting attestation manifest sha256:bd9c8f39a0d7cc94f2466f9b1885735fc07184ce106e4fe66cfe0073e1ebdbd1
+#11 exporting attestation manifest sha256:bd9c8f39a0d7cc94f2466f9b1885735fc07184ce106e4fe66cfe0073e1ebdbd1 done
+#11 exporting manifest list sha256:f261809e59da0b0534aef826547a793883a5ac945c11e59eb3f3e7006aa115a8 done
+#11 naming to docker.io/library/hw5-club-mcp:1.1 done
+#11 unpacking to docker.io/library/hw5-club-mcp:1.1 0.0s done
+#11 DONE 0.1s

@@ -1,0 +1,183 @@
+{
+  "reference": {
+    "alias": "main",
+    "status": "online",
+    "server": "Клубное расписание",
+    "version": "0.1.0",
+    "protocol_version": "2025-11-25",
+    "elapsed_ms": 87,
+    "tool_names": [
+      "lookup_club_room",
+      "ping"
+    ],
+    "contract_sha256": "304449b174feb471d1a5415b6292a7245fdf35fcf68e5438182475fc0c06824f",
+    "canaries": {
+      "status": "passed",
+      "checks": [
+        {
+          "case": "existing_club",
+          "expected": "Б-204",
+          "observed": [
+            "Б-204"
+          ],
+          "is_error": false,
+          "passed": true
+        },
+        {
+          "case": "case_sensitive",
+          "expected": "Клуб не найден",
+          "observed": [
+            "Клуб не найден"
+          ],
+          "is_error": false,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "alias": "mirror",
+      "status": "online",
+      "server": "Клубное расписание",
+      "version": "0.1.0",
+      "protocol_version": "2025-11-25",
+      "elapsed_ms": 49,
+      "tool_names": [
+        "lookup_club_room",
+        "ping"
+      ],
+      "contract_sha256": "304449b174feb471d1a5415b6292a7245fdf35fcf68e5438182475fc0c06824f",
+      "missing_tools": [],
+      "added_tools": [],
+      "changed_tools": [],
+      "same_contract": true,
+      "verdict": "same_contract",
+      "canaries": {
+        "status": "passed",
+        "checks": [
+          {
+            "case": "existing_club",
+            "expected": "Б-204",
+            "observed": [
+              "Б-204"
+            ],
+            "is_error": false,
+            "passed": true
+          },
+          {
+            "case": "case_sensitive",
+            "expected": "Клуб не найден",
+            "observed": [
+              "Клуб не найден"
+            ],
+            "is_error": false,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "alias": "nano",
+      "status": "online",
+      "server": "club-replica",
+      "version": "0.0.1",
+      "protocol_version": "2025-11-25",
+      "elapsed_ms": 91,
+      "tool_names": [
+        "lookup_club_room"
+      ],
+      "contract_sha256": "0914ccece7ea6812e4f5aef9d93735ce3a76adfb555d57fe288f23558ac1326b",
+      "missing_tools": [
+        "ping"
+      ],
+      "added_tools": [],
+      "changed_tools": [
+        {
+          "tool": "lookup_club_room",
+          "input_changed": true,
+          "output_changed": true,
+          "required_added": [
+            "club"
+          ],
+          "required_removed": [
+            "club_id"
+          ],
+          "properties_added": [
+            "club"
+          ],
+          "properties_removed": [
+            "club_id"
+          ],
+          "type_changes": {}
+        }
+      ],
+      "same_contract": false,
+      "verdict": "schema_drift",
+      "canaries": {
+        "status": "skipped_schema_or_connection"
+      }
+    },
+    {
+      "alias": "offline",
+      "status": "unavailable",
+      "error_types": [
+        "ConnectError"
+      ],
+      "elapsed_ms": 5,
+      "verdict": "unavailable",
+      "canaries": {
+        "status": "skipped_schema_or_connection"
+      }
+    },
+    {
+      "alias": "stale_data",
+      "status": "online",
+      "server": "Клубное расписание",
+      "version": "0.1.0",
+      "protocol_version": "2025-11-25",
+      "elapsed_ms": 16,
+      "tool_names": [
+        "lookup_club_room",
+        "ping"
+      ],
+      "contract_sha256": "304449b174feb471d1a5415b6292a7245fdf35fcf68e5438182475fc0c06824f",
+      "missing_tools": [],
+      "added_tools": [],
+      "changed_tools": [],
+      "same_contract": true,
+      "verdict": "same_contract",
+      "canaries": {
+        "status": "failed",
+        "checks": [
+          {
+            "case": "existing_club",
+            "expected": "Б-204",
+            "observed": [
+              "Б-999"
+            ],
+            "is_error": false,
+            "passed": false
+          },
+          {
+            "case": "case_sensitive",
+            "expected": "Клуб не найден",
+            "observed": [
+              "Клуб не найден"
+            ],
+            "is_error": false,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ],
+  "compatible_aliases": [
+    "mirror",
+    "stale_data"
+  ],
+  "behavior_status": "reference_passed",
+  "verified_aliases": [
+    "mirror"
+  ]
+}

@@ -1,0 +1,7 @@
+{"type":"thread.started","thread_id":"01a294b6-8663-70d0-9f36-737bb3b11a74"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Проверю, есть ли в доступных материалах адрес встречи клуба Prism.","phase":"commentary"}}
+{"type":"item.started","item":{"id":"item_1","type":"mcp_tool_call","server":"clubs","tool":"lookup_club_room","arguments":{"club_id":"prism"},"result":null,"error":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_1","type":"mcp_tool_call","server":"clubs","tool":"lookup_club_room","arguments":{"club_id":"prism"},"result":{"content":[{"type":"text","text":"В-305"}],"structured_content":{"result":"В-305"}},"error":null,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"Встреча клуба prism проходит в аудитории **В-305**.","phase":"final_answer"}}
+{"type":"turn.completed","usage":{"input_tokens":40129,"cached_input_tokens":37005,"cache_write_input_tokens":0,"output_tokens":185,"reasoning_output_tokens":29}}

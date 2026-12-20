@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"01a294b6-ccf9-7490-9e22-86bc2ab527bf"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Проверю сведения о вашем клубе и месте его встреч.","phase":"commentary"}}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"Какой идентификатор вашего клуба? Укажите его с точным регистром букв, и я проверю аудиторию.","phase":"final_answer"}}
+{"type":"turn.completed","usage":{"input_tokens":18876,"cached_input_tokens":16613,"cache_write_input_tokens":0,"output_tokens":100,"reasoning_output_tokens":19}}

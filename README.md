@@ -4,7 +4,8 @@
 
 - [Отчёт по выполнению ДЗ (4–10)](report.md)
 - [Исходный сервер и локальные тесты](starter/)
-- [Конкурсный MCP-сервер](custom/README.md)
+- [MCP Doctor — конкурсный проект для распределённых MCP-серверов](custom/DOCTOR.md)
+- [Дополнительный планировщик учебных дедлайнов](custom/README.md)
 - [Эксперимент с десятью запросами](assignment/RESULTS.md)
 
 [Условие задания](https://github.com/Nikfilk2030/missing_semester_hse_cs/tree/main/2026/amcs/year_1/hw_5).

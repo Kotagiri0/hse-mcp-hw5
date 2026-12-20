@@ -1,0 +1,18 @@
+test_behavior_checks_only_matching_schemas (test_doctor.AuditTests.test_behavior_checks_only_matching_schemas) ... ok
+test_one_matching_and_one_unreachable (test_doctor.AuditTests.test_one_matching_and_one_unreachable) ... ok
+test_reference_unavailable (test_doctor.AuditTests.test_reference_unavailable) ... ok
+test_unlisted_alias_rejected (test_doctor.AuditTests.test_unlisted_alias_rejected) ... ok
+test_changed_argument_type (test_doctor.ContractTests.test_changed_argument_type) ... ok
+test_equal_contract (test_doctor.ContractTests.test_equal_contract) ... ok
+test_missing_tool_and_renamed_argument (test_doctor.ContractTests.test_missing_tool_and_renamed_argument) ... ok
+test_stable_hash_and_summary (test_doctor.ContractTests.test_stable_hash_and_summary) ... ok
+test_url_credentials_rejected (test_doctor.ContractTests.test_url_credentials_rejected) ... ok
+test_duplicate_day_rejected (test_planner.PlannerTests.test_duplicate_day_rejected) ... ok
+test_earlier_deadline_first (test_planner.PlannerTests.test_earlier_deadline_first) ... ok
+test_no_tasks (test_planner.PlannerTests.test_no_tasks) ... ok
+test_shortage_before_deadline (test_planner.PlannerTests.test_shortage_before_deadline) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.012s
+
+OK
